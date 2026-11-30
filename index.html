@@ -1516,26 +1516,30 @@
           }
 
           try {
-            const response = await fetch('https://formsubmit.co/ajax/jeetchattaraj205@gmail.com', {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                'Accept': 'application/json'
-              },
-              body: JSON.stringify({
-                name: name,
-                email: email,
-                message: message,
-                _subject: `Portfolio Postcard from ${name}`
-              })
-            });
+          const response = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+              access_key: 'ed5b3184-e620-4c82-ada5-ff25f78632e6',
+              name: name,
+              email: email,
+              message: message,
+              subject: `Portfolio Postcard from ${name}`,
+              from_name: 'jeetchattaraj.cv Postcard'
+            })
+          });
 
-            if (response.ok) {
-              showToast('Postcard sent successfully! ✈️');
-              postcardForm.reset();
-            } else {
-              throw new Error('Failed to send');
-            }
+          const result = await response.json();
+
+          if (response.ok && result.success) {
+            showToast('Postcard sent successfully! ✈️');
+            postcardForm.reset();
+          } else {
+            throw new Error(result.message || 'Failed to send');
+          }
           } catch (error) {
             if (formError) {
               formError.textContent = 'Something went wrong. Please try again or copy the email above.';
