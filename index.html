@@ -69,7 +69,7 @@
   </script>
 
   <!-- Minimal Custom Styles for Dot-Grid Pattern, Airmail Border, and Scroll Reveal -->
-  <style>
+  <!-- <style>
     /* Subtle dot-grid background for Light & Dark mode */
     .bg-dot-grid {
       background-image: radial-gradient(rgba(99, 102, 241, 0.16) 1px, transparent 1px);
@@ -112,6 +112,42 @@
     }
     .dark .nav-link.active {
       color: #818cf8;
+    }
+  </style> -->
+  <style>
+    /* Smooth Hover Color & Glow for Headings and Skill Tags */
+    h2, h3, h4 {
+      transition: color 0.25s ease, text-shadow 0.25s ease;
+    }
+
+    h2:hover, h3:hover, h4:hover {
+      color: #4f46e5 !important; /* Light mode: Indigo */
+    }
+
+    html.dark h2:hover,
+    html.dark h3:hover,
+    html.dark h4:hover {
+      color: #38bdf8 !important; /* Dark mode: Electric Cyan */
+      text-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+    }
+
+    /* Skill Pills / Tags Hover Effect */
+    #skills .flex-wrap span {
+      transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: default;
+    }
+
+    #skills .flex-wrap span:hover {
+      color: #4f46e5 !important;
+      border-color: rgba(79, 70, 229, 0.5) !important;
+      transform: translateY(-2px);
+    }
+
+    html.dark #skills .flex-wrap span:hover {
+      color: #38bdf8 !important;
+      border-color: rgba(56, 189, 248, 0.55) !important;
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.15);
+      transform: translateY(-2px);
     }
   </style>
 </head>
@@ -195,8 +231,9 @@
     <!-- =================================================================== -->
     <!-- 2. HERO SECTION (#home)                                             -->
     <!-- =================================================================== -->
-    <section id="home" class="relative pt-20 pb-24 sm:pt-28 sm:pb-32 px-4 sm:px-6 lg:px-8">
-      <div class="max-w-4xl mx-auto text-center">
+    <section id="home" class="relative overflow-hidden pt-20 pb-24 sm:pt-28 sm:pb-32 px-4 sm:px-6 lg:px-8">
+    <canvas id="neural-bg" class="absolute inset-0 w-full h-full pointer-events-none opacity-60 dark:opacity-80"></canvas>
+    <div class="relative z-10 max-w-4xl mx-auto text-center">
         <!-- Status Badge -->
         <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-emerald-200/80 dark:border-emerald-500/25 bg-emerald-50/80 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs sm:text-sm font-medium mb-8 shadow-sm">
           <span class="relative flex h-2.5 w-2.5">
@@ -209,9 +246,7 @@
         <!-- Main Headline -->
         <h1 class="font-display font-extrabold text-4xl sm:text-5xl md:text-6xl tracking-tight text-slate-900 dark:text-white leading-[1.12] mb-5">
           Hi, I'm
-          <span class="bg-gradient-to-r from-indigo-600 via-violet-600 to-blue-600 dark:from-indigo-400 dark:via-violet-400 dark:to-sky-400 bg-clip-text text-transparent">
-            Jeet Chattaraj
-          </span>
+          <span id="typewriter-text" class="bg-gradient-to-r from-indigo-600 via-violet-600 to-blue-600 dark:from-indigo-400 dark:via-violet-400 dark:to-sky-400 bg-clip-text text-transparent"></span><span class="inline-block w-[3px] h-[0.85em] ml-1 align-middle bg-indigo-500 dark:bg-sky-400 animate-pulse"></span>
         </h1>
 
         <!-- Role Subtitle -->
@@ -249,9 +284,11 @@
               <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
             </svg>
           </a>
-          <a href="mailto:jeetchattaraj205@gmail.com" aria-label="Send Email" class="p-3 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-300 dark:hover:border-indigo-500/50 transition-all hover:-translate-y-0.5 shadow-sm">
+          <a href="https://www.instagram.com/j_e_e_t_12_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Profile" class="p-3 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-600 dark:text-slate-400 hover:text-pink-500 dark:hover:text-pink-400 hover:border-pink-500/40 transition-all">
             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
             </svg>
           </a>
         </div>
@@ -308,7 +345,7 @@
           <!-- Right: Interactive Developer Terminal & Code Card -->
           <div class="lg:col-span-5 reveal">
           <div style="display: flex; justify-content: center; align-items: center;">
-            <div style="
+            <div id="profile-tilt" style="
               position: relative;
               width: 100%;
               max-width: 380px;
@@ -490,6 +527,9 @@
     <!-- =================================================================== -->
     <!-- 5. FEATURED PROJECTS SECTION (#projects)                            -->
     <!-- =================================================================== -->
+<!-- =================================================================== -->
+    <!-- 5. FEATURED PROJECTS SECTION (#projects)                            -->
+    <!-- =================================================================== -->
     <section id="projects" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-slate-200/70 dark:border-zinc-800/70">
       <div class="max-w-6xl mx-auto">
         <!-- Section Header -->
@@ -551,12 +591,18 @@
                 <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-slate-300">GitHub Actions</span>
               </div>
 
-              <!-- Action Button -->
-              <div class="pt-3 border-t border-slate-100 dark:border-zinc-800/80 flex items-center justify-between">
-                <a href="https://github.com/Jeetchattaraj/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-indigo-600 dark:hover:bg-indigo-400 dark:hover:text-white transition-colors">
-                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg>
-                  <span>Code</span>
-                </a>
+              <!-- Action Buttons (Code + Yellow Demo) -->
+              <div class="pt-3 border-t border-slate-100 dark:border-zinc-800/80 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <a href="https://github.com/jeetchattaraj/plancraft-event-planner" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-indigo-600 dark:hover:bg-indigo-400 dark:hover:text-white transition-colors">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg>
+                    <span>Code</span>
+                  </a>
+                  <a href="https://plancraft-event-planner-jeet-chattaraj.streamlit.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-amber-400 hover:bg-amber-300 text-slate-950 transition-colors">
+                    <span>Demo</span>
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" /></svg>
+                  </a>
+                </div>
                 <span class="font-mono text-[11px] text-slate-400">CI/CD Verified</span>
               </div>
             </div>
@@ -609,12 +655,18 @@
                 <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-slate-300">Streamlit</span>
               </div>
 
-              <!-- Action Button -->
-              <div class="pt-3 border-t border-slate-100 dark:border-zinc-800/80 flex items-center justify-between">
-                <a href="https://github.com/Jeetchattaraj/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-indigo-600 dark:hover:bg-indigo-400 dark:hover:text-white transition-colors">
-                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg>
-                  <span>Code</span>
-                </a>
+              <!-- Action Buttons (Code + Yellow Demo) -->
+              <div class="pt-3 border-t border-slate-100 dark:border-zinc-800/80 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <a href="https://github.com/jeetchattaraj/lexiclear-ai" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-indigo-600 dark:hover:bg-indigo-400 dark:hover:text-white transition-colors">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg>
+                    <span>Code</span>
+                  </a>
+                  <a href="https://lexiclear-ai.streamlit.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-amber-400 hover:bg-amber-300 text-slate-950 transition-colors">
+                    <span>Demo</span>
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" /></svg>
+                  </a>
+                </div>
                 <span class="font-mono text-[11px] text-slate-400">Prompt Workflows</span>
               </div>
             </div>
@@ -675,12 +727,18 @@
                 <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-slate-300">Emergency Tech</span>
               </div>
 
-              <!-- Action Button -->
-              <div class="pt-3 border-t border-slate-100 dark:border-zinc-800/80 flex items-center justify-between">
-                <a href="https://github.com/Jeetchattaraj/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-indigo-600 dark:hover:bg-indigo-400 dark:hover:text-white transition-colors">
-                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg>
-                  <span>Code</span>
-                </a>
+              <!-- Action Buttons (Code + Yellow Demo) -->
+              <div class="pt-3 border-t border-slate-100 dark:border-zinc-800/80 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <a href="https://github.com/jeetchattaraj/Project--Resistx-disaster-response" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-indigo-600 dark:hover:bg-indigo-400 dark:hover:text-white transition-colors">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg>
+                    <span>Code</span>
+                  </a>
+                  <a href="https://resist-disaster-response.vercel.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-amber-400 hover:bg-amber-300 text-slate-950 transition-colors">
+                    <span>Demo</span>
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" /></svg>
+                  </a>
+                </div>
                 <span class="font-mono text-[11px] text-slate-400">Resilient Systems</span>
               </div>
             </div>
@@ -732,12 +790,18 @@
                 <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-slate-300">Multithreading</span>
               </div>
 
-              <!-- Action Button -->
-              <div class="pt-3 border-t border-slate-100 dark:border-zinc-800/80 flex items-center justify-between">
-                <a href="https://github.com/Jeetchattaraj/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-indigo-600 dark:hover:bg-indigo-400 dark:hover:text-white transition-colors">
-                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg>
-                  <span>Code</span>
-                </a>
+              <!-- Action Buttons (Code + Yellow Demo) -->
+              <div class="pt-3 border-t border-slate-100 dark:border-zinc-800/80 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <a href="https://github.com/jeetchattaraj/Project--NovaX--A.I.-Assistant" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-indigo-600 dark:hover:bg-indigo-400 dark:hover:text-white transition-colors">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg>
+                    <span>Code</span>
+                  </a>
+                  <a href="https://github.com/jeetchattaraj/Project--NovaX--A.I.-Assistant" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-amber-400 hover:bg-amber-300 text-slate-950 transition-colors">
+                    <span>Demo</span>
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" /></svg>
+                  </a>
+                </div>
                 <span class="font-mono text-[11px] text-slate-400">0% UI Freeze</span>
               </div>
             </div>
@@ -763,6 +827,7 @@
         </div>
       </div>
     </section>
+
 
     <!-- =================================================================== -->
     <!-- 6. LEADERSHIP & CAMPUS EXPERIENCE SECTION (#experience)             -->
@@ -1058,10 +1123,11 @@
                   <span class="font-mono text-[8px] text-slate-400 dark:text-zinc-500">2026</span>
                 </div>
                 <!-- Postage Stamp -->
-                <div class="w-24 h-24 rounded-xl border-2 border-dashed border-indigo-300 dark:border-indigo-500/50 bg-indigo-50/70 dark:bg-indigo-500/10 p-2 flex flex-col items-center justify-center text-center shadow-sm select-none">
-                  <span class="text-xl mb-0.5">⚡</span>
-                  <span class="font-mono text-[10px] font-bold tracking-wider text-indigo-700 dark:text-indigo-300 leading-tight">AI BUILDER</span>
-                  <span class="font-mono text-[8px] text-slate-500 dark:text-slate-400 mt-1">GURUGRAM · IN</span>
+                <!-- Postage Stamp -->
+                <div class="w-24 h-24 rounded-xl border-2 border-dashed border-amber-500/60 bg-slate-900/90 dark:bg-zinc-900 p-2 flex flex-col items-center justify-center rotate-3 text-center select-none shrink-0 shadow-md transition-transform duration-300 hover:rotate-0">
+                  <span class="font-mono text-[9px] font-bold tracking-wider text-amber-400 leading-tight">BIRYANI LOVER</span>
+                  <span class="text-2xl my-1">🍛</span>
+                  <span class="font-mono text-[9px] text-slate-400 tracking-widest">BSAITM</span>
                 </div>
               </div>
             </div>
@@ -1096,12 +1162,47 @@
                 <!-- Inline Validation Feedback -->
                 <p id="form-error" class="hidden font-mono text-xs text-rose-500"></p>
 
-                <!-- Submit Button -->
-                <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 transition-all hover:-translate-y-0.5">
-                  <span>Send Postcard</span>
-                  <span aria-hidden="true">✈️</span>
-                </button>
               </div>
+            <!-- Postcard Footer: Full Width (Social Links Left + Yellow Button Right) -->
+          <div class="md:col-span-12 mt-2 pt-6 border-t border-slate-200/70 dark:border-zinc-800 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <!-- Social Icons (Left Side) -->
+            <div class="flex items-center gap-2.5">
+              <!-- GitHub -->
+              <a href="https://github.com/Jeetchattaraj/" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/>
+                </svg>
+              </a>
+              <!-- LinkedIn -->
+              <a href="https://www.linkedin.com/in/jeet-chattaraj/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                </svg>
+              </a>
+              <!-- Twitter / X -->
+              <a href="https://x.com/JeetChattaraj05" target="_blank" rel="noopener noreferrer" aria-label="Twitter X" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                </svg>
+              </a>
+              <!-- Instagram -->
+              <a href="https://www.instagram.com/j_e_e_t_12_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                </svg>
+              </a>
+            </div>
+
+            <!-- Send Postcard Button (Right Side) -->
+            <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-bold text-sm bg-amber-400 hover:bg-amber-300 text-slate-950 transition-all shadow-lg shadow-amber-500/10">
+              <span>SEND POSTCARD</span>
+              <svg class="w-4 h-4 transform rotate-45" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+              </svg>
+            </button>
+          </div>
             </form>
           </div>
 
@@ -1145,34 +1246,75 @@
           </ul>
         </div>
 
-        <!-- Col 3: Connect With Me -->
-        <div class="md:col-span-4 space-y-3">
-          <h4 class="font-display font-bold text-sm text-slate-900 dark:text-white">Connect With Me</h4>
-          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-            Let's build something interesting. Feel free to ping me on any of these platforms!
-          </p>
-          <div class="flex flex-col gap-2 pt-1 text-sm">
-            <a href="https://github.com/Jeetchattaraj/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
-              <span class="font-mono text-xs text-slate-400">GH</span>
-              <span>github.com/Jeetchattaraj</span>
-            </a>
-            <a href="https://www.linkedin.com/in/jeet-chattaraj/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
-              <span class="font-mono text-xs text-slate-400">IN</span>
-              <span>linkedin.com/in/jeet-chattaraj</span>
-            </a>
-            <a href="mailto:jeetchattaraj205@gmail.com" class="inline-flex items-center gap-2 text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
-              <span class="font-mono text-xs text-slate-400">@</span>
-              <span>jeetchattaraj205@gmail.com</span>
-            </a>
+        <!-- Connect With Me Column -->
+          <div class="md:col-span-4">
+            <h3 class="font-mono text-xs font-bold uppercase tracking-widest text-amber-500 dark:text-amber-400 mb-3 whitespace-nowrap">
+              CONNECT WITH ME
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+              Always up for GenAI builds, hackathons, or a good tech chat. Drop a message anytime!
+            </p>
+            <div class="flex items-center gap-2.5">
+              <!-- GitHub -->
+              <a href="https://github.com/Jeetchattaraj/" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="w-11 h-11 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/90 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:border-amber-400/50 flex items-center justify-center transition-all">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/>
+                </svg>
+              </a>
+              <!-- LinkedIn -->
+              <a href="https://www.linkedin.com/in/jeet-chattaraj/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-11 h-11 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/90 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:border-amber-400/50 flex items-center justify-center transition-all">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                </svg>
+              </a>
+              <!-- Twitter / X -->
+              <a href="https://x.com/JeetChattaraj05" target="_blank" rel="noopener noreferrer" aria-label="Twitter X" class="w-11 h-11 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/90 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:border-amber-400/50 flex items-center justify-center transition-all">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                </svg>
+              </a>
+              <!-- Instagram -->
+              <a href="https://www.instagram.com/j_e_e_t_12_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-11 h-11 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/90 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:border-amber-400/50 flex items-center justify-center transition-all">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                </svg>
+              </a>
+              <!-- Email -->
+              <a href="mailto:jeetchattaraj205@gmail.com" aria-label="Email" class="w-11 h-11 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/90 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:border-amber-400/50 flex items-center justify-center transition-all">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </a>
+            </div>
           </div>
         </div>
-      </div>
 
       <!-- Bottom Copyright Bar -->
-      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
-        <p>&copy; 2026 Jeet Chattaraj. All rights reserved.</p>
-        <p class="font-mono">Built with Logic &amp; Code</p>
-      </div>
+      <!-- Bottom Copyright & Back-to-Top Bar -->
+        <div class="mt-6 pt-6 border-t border-slate-200/70 dark:border-zinc-800/80 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <!-- Left: Copyright -->
+          <p class="font-mono text-xs text-slate-500 dark:text-zinc-400">
+            © 2026 Jeet Chattaraj · Made in India 🇮🇳
+          </p>
+
+          <!-- Center: Custom Tagline -->
+          <p class="font-mono text-xs text-slate-500 dark:text-zinc-400 flex items-center gap-1.5">
+            <span>Built with</span>
+            <span class="text-indigo-500 dark:text-indigo-400 font-semibold">Code</span>
+            <span>&amp;</span>
+            <span class="text-amber-500 dark:text-amber-400 font-semibold">Biryani 🍛</span>
+          </p>
+
+          <!-- Right: Smooth Back-to-Top Button -->
+          <a href="#home" aria-label="Back to top" class="group inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-mono text-xs font-semibold shadow-lg shadow-indigo-500/20 hover:-translate-y-0.5 transition-all duration-200">
+            <span>Top</span>
+            <svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover:-translate-y-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+            </svg>
+          </a>
+        </div>
     </div>
   </footer>
 
@@ -1372,11 +1514,12 @@
       const formError = document.getElementById('form-error');
 
       if (postcardForm) {
-        postcardForm.addEventListener('submit', (e) => {
+        postcardForm.addEventListener('submit', async (e) => {
           e.preventDefault();
           const nameInput = document.getElementById('postcard-name');
           const emailInput = document.getElementById('postcard-email');
           const messageInput = document.getElementById('postcard-message');
+          const submitBtn = postcardForm.querySelector('button[type="submit"]');
 
           const name = nameInput.value.trim();
           const email = emailInput.value.trim();
@@ -1400,16 +1543,214 @@
 
           if (formError) formError.classList.add('hidden');
 
-          const subject = encodeURIComponent(`Portfolio Postcard from ${name}`);
-          const body = encodeURIComponent(`Hi Jeet,\n\n${message}\n\nBest regards,\n${name}\n(${email})`);
-          const mailtoUrl = `mailto:jeetchattaraj205@gmail.com?subject=${subject}&body=${body}`;
+          const originalBtnText = submitBtn ? submitBtn.innerHTML : 'Send Postcard ✈️';
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = 'Sending...';
+          }
 
-          showToast('Postcard ready to send! Opening mail client...');
-          window.location.href = mailtoUrl;
-          postcardForm.reset();
+          try {
+            const response = await fetch('https://formsubmit.co/ajax/jeetchattaraj205@gmail.com', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+              },
+              body: JSON.stringify({
+                name: name,
+                email: email,
+                message: message,
+                _subject: `Portfolio Postcard from ${name}`
+              })
+            });
+
+            if (response.ok) {
+              showToast('Postcard sent successfully! ✈️');
+              postcardForm.reset();
+            } else {
+              throw new Error('Failed to send');
+            }
+          } catch (error) {
+            if (formError) {
+              formError.textContent = 'Something went wrong. Please try again or copy the email above.';
+              formError.classList.remove('hidden');
+            }
+          } finally {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.innerHTML = originalBtnText;
+            }
+          }
         });
       }
     })();
+
+    // 1. Typewriter Effect
+    (function initTypewriter() {
+      const el = document.getElementById('typewriter-text');
+      if (!el) return;
+
+      const words = [
+        'Jeet Chattaraj',
+        'a GenAI Developer',
+        'an Agentic AI Builder',
+        'a Full-Stack Engineer'
+      ];
+      let wordIndex = 0;
+      let charIndex = 0;
+      let isDeleting = false;
+
+      function type() {
+        const currentWord = words[wordIndex];
+        el.textContent = isDeleting
+          ? currentWord.substring(0, charIndex - 1)
+          : currentWord.substring(0, charIndex + 1);
+
+        charIndex += isDeleting ? -1 : 1;
+        let speed = isDeleting ? 55 : 100;
+
+        if (!isDeleting && charIndex === currentWord.length) {
+          speed = 1800; // rukne ka time jab poora word likh jaye
+          isDeleting = true;
+        } else if (isDeleting && charIndex === 0) {
+          isDeleting = false;
+          wordIndex = (wordIndex + 1) % words.length;
+          speed = 400;
+        }
+        setTimeout(type, speed);
+      }
+      type();
+    })();
+
+    // 2. Floating Neural Network Background (Unique alternative to fireflies)
+    (function initNeuralBg() {
+      const canvas = document.getElementById('neural-bg');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+      const count = 65;
+
+      function resize() {
+        canvas.width = canvas.offsetWidth;
+        canvas.height = canvas.offsetHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          vx: (Math.random() - 0.5) * 0.6,
+          vy: (Math.random() - 0.5) * 0.6,
+          r: Math.random() * 2 + 1
+        });
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const isDark = document.documentElement.classList.contains('dark');
+        const dotColor = isDark ? 'rgba(129, 140, 248, 0.8)' : 'rgba(99, 102, 241, 0.5)';
+        const lineColor = isDark ? 'rgba(56, 189, 248, ' : 'rgba(99, 102, 241, ';
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+          if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = dotColor;
+          ctx.fill();
+
+          for (let j = i + 1; j < particles.length; j++) {
+            const p2 = particles[j];
+            const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+            if (dist < 120) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.strokeStyle = lineColor + (0.25 * (1 - dist / 120)) + ')';
+              ctx.lineWidth = 0.8;
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(animate);
+      }
+      animate();
+    })();
+    // 3. Profile Photo 3D Cursor Bend Effect
+    (function () {
+      const card = document.getElementById('profile-tilt');
+      if (!card) return;
+
+      card.style.cursor = 'pointer';
+      card.style.transformStyle = 'preserve-3d';
+      card.style.willChange = 'transform';
+
+      card.addEventListener('mouseenter', () => {
+        card.style.transition = 'transform 120ms ease-out';
+      });
+
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        const rotateX = ((y - centerY) / centerY) * -14;
+        const rotateY = ((x - centerX) / centerX) * 14;
+
+        card.style.transform = `perspective(800px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.03, 1.03, 1.03)`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transition = 'transform 450ms ease-out';
+        card.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+      });
+    })();
+    // 4. Skills & Education Cards 3D Cursor Bend Effect
+    (function () {
+      const skillCards = Array.from(document.querySelectorAll('#skills div')).filter((el) => {
+        const hasBorder = getComputedStyle(el).borderTopWidth !== '0px';
+        return hasBorder && el.offsetWidth > 200 && el.offsetHeight > 90;
+      });
+
+      skillCards.forEach((card) => {
+        card.style.transformStyle = 'preserve-3d';
+        card.style.willChange = 'transform';
+
+        card.addEventListener('mouseenter', () => {
+          card.style.transition = 'transform 120ms ease-out, border-color 300ms ease, box-shadow 300ms ease';
+        });
+
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+
+          const rotateX = ((y - centerY) / centerY) * -7;
+          const rotateY = ((x - centerX) / centerX) * 7;
+
+          card.style.transform = `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.015, 1.015, 1.015)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+          card.style.transition = 'transform 450ms ease-out, border-color 300ms ease, box-shadow 300ms ease';
+          card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+        });
+      });
+    })();
+// ```[cite: 22]
   </script>
 </body>
 </html>
