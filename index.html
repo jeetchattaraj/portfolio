@@ -185,8 +185,9 @@
     <!-- =================================================================== -->
     <!-- 2. HERO SECTION (#home)                                             -->
     <!-- =================================================================== -->
-    <section id="home" class="relative overflow-hidden pt-20 pb-24 sm:pt-28 sm:pb-32 px-4 sm:px-6 lg:px-8">
-    <canvas id="neural-bg" class="absolute inset-0 w-full h-full pointer-events-none opacity-60 dark:opacity-80"></canvas>
+    <section id="home" class="scroll-mt-24 min-h-[calc(100vh-4.5rem)] flex flex-col items-center justify-center relative pt-8 pb-20 overflow-hidden">
+    <!-- <canvas id="neural-bg" class="absolute inset-0 w-full h-full pointer-events-none opacity-60 dark:opacity-80"></canvas> -->
+    <canvas id="neural-bg" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
     <div class="relative z-10 max-w-4xl mx-auto text-center">
         <!-- Status Badge -->
         <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-emerald-200/80 dark:border-emerald-500/25 bg-emerald-50/80 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs sm:text-sm font-medium mb-8 shadow-sm">
@@ -254,6 +255,13 @@
           </a>
         </div>
       </div>
+      <!-- Scroll Down Arrow -->
+      <a href="#about" aria-label="Scroll to About section"
+        class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 p-2 text-slate-500 dark:text-zinc-300 hover:text-indigo-400 transition-colors animate-bounce">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m0 0l-6-6m6 6l6-6" />
+        </svg>
+      </a>
     </section>
 
     <!-- =================================================================== -->
