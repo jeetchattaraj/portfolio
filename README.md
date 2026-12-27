@@ -4,8 +4,8 @@
 
 **GenAI & Agentic Systems Developer · Full-Stack Builder · B.Tech CSE**
 
-[![Live Portfolio](https://img.shields.io/badge/Live_Site-jeetchattaraj.cv-4f46e5?style=for-the-badge&logo=googlechrome&logoColor=white)](https://jeetchattaraj.cv)
-[![GitHub Pages](https://img.shields.io/badge/Deployment-GitHub_Pages-22c55e?style=for-the-badge&logo=github&logoColor=white)](https://jeetchattaraj.cv)
+[![Live Portfolio](https://img.shields.io/badge/Live_Portfolio-4F46E5?style=for-the-badge&logo=googlechrome&logoColor=white)](https://jeetchattaraj.cv)
+[![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-22C55E?style=for-the-badge&logo=github&logoColor=white)](https://jeetchattaraj.cv)
 [![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)]()
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)]()
 [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)]()
@@ -67,10 +67,10 @@ Open `index.html` directly in your browser or launch it using the **Live Server*
 
 <div align="center">
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-jeetchattaraj.cv-4f46e5?style=flat-square&logo=googlechrome&logoColor=white)](https://jeetchattaraj.cv)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Jeet_Chattaraj-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://linkedin.com/in/jeet-chattaraj)
-[![GitHub](https://img.shields.io/badge/GitHub-Jeetchattaraj-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/Jeetchattaraj)
-[![Email](https://img.shields.io/badge/Email-jeetchattaraj205@gmail.com-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:jeetchattaraj205@gmail.com)
+[![Portfolio](https://img.shields.io/badge/Portfolio-4F46E5?style=for-the-badge&logo=googlechrome&logoColor=white)](https://jeetchattaraj.cv)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/jeetchattaraj)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/jeetchattaraj)
+[![Email](https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:jeetchattaraj205@gmail.com)
 
 <br />
 
